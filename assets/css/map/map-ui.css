@@ -1,0 +1,81 @@
+@layer mtb-map-ui {
+  .mtb-map-toolbar {
+    position: absolute;
+    top: var(--mtb-space-3);
+    left: var(--mtb-space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--mtb-space-2);
+    z-index: 75;
+  }
+
+  .mtb-map-sidebar {
+    position: absolute;
+    top: var(--mtb-space-3);
+    left: var(--mtb-space-3);
+    bottom: var(--mtb-space-3);
+    width: 360px;
+    max-width: 420px;
+    display: grid;
+    gap: var(--mtb-space-3);
+    padding: var(--mtb-space-4);
+    background: var(--mtb-glass-dark);
+    border-radius: var(--mtb-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--mtb-shadow-glass);
+    backdrop-filter: var(--mtb-blur);
+    z-index: 70;
+    pointer-events: auto;
+  }
+
+  .mtb-map-sidebar__section {
+    display: grid;
+    gap: var(--mtb-space-2);
+  }
+
+  .mtb-map-sidebar__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mtb-space-2);
+  }
+
+  .mtb-map-list {
+    display: grid;
+    gap: var(--mtb-space-3);
+    max-height: 280px;
+    overflow: auto;
+    padding-right: var(--mtb-space-2);
+    margin-top: var(--mtb-space-2);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: var(--mtb-space-2);
+  }
+
+  /* Bottom dock (mobile) */
+  .mtb-map-dock {
+    position: absolute;
+    left: var(--mtb-space-3);
+    right: var(--mtb-space-3);
+    bottom: var(--mtb-space-3);
+    display: grid;
+    grid-auto-flow: column;
+    gap: var(--mtb-space-3);
+    padding: var(--mtb-space-3);
+    background: var(--mtb-glass-dark);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--mtb-radius-lg);
+    box-shadow: var(--mtb-shadow-glass);
+    backdrop-filter: var(--mtb-blur);
+    z-index: 80;
+  }
+
+  .mtb-map-dock .mtb-btn-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  @media (max-width: 960px) {
+    .mtb-map-sidebar { display: none; }
+    .mtb-map-toolbar { flex-direction: row; bottom: auto; top: auto; left: 50%; transform: translateX(-50%); }
+  }
+}

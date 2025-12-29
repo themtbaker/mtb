@@ -1,0 +1,41 @@
+@layer mtb-admin {
+  .mtb-routes-flex {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--mtb-space-4);
+  }
+  @media (max-width: 1100px) {
+    .mtb-routes-flex {
+      grid-template-columns: 1fr;
+    }
+    .mtb-routes-drawer-wrap {
+      position: static;
+    }
+  }
+
+  .mtb-routes-table-wrap {
+    overflow: auto;
+    background: var(--mtb-bg-1);
+    border-radius: var(--mtb-radius-lg);
+    border: 1px solid var(--mtb-line);
+    padding: var(--mtb-space-3);
+    box-shadow: var(--mtb-shadow-card);
+  }
+
+  .mtb-routes-drawer-wrap {
+    position: sticky;
+    top: var(--mtb-space-3);
+  }
+
+  .mtb-map-toolbar {
+    display: flex;
+    gap: var(--mtb-space-2);
+    flex-wrap: wrap;
+    margin-bottom: var(--mtb-space-3);
+  }
+
+  .mtb-table tbody tr.is-selected {
+    border-left: 3px solid var(--mtb-accent-teal-a);
+    background: rgba(0, 229, 255, 0.06);
+  }
+}

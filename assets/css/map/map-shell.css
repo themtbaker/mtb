@@ -1,0 +1,709 @@
+@layer mtb-map {
+  .mtb-map-shell {
+    position: relative;
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: var(--mtb-radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--mtb-shadow-glass);
+    overflow: hidden;
+  }
+
+  .mtb-map-canvas {
+    min-height: 520px;
+    height: 100%;
+  }
+
+  .mtb-map-status {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    background: rgba(5, 8, 15, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--mtb-text-strong);
+    border-radius: var(--mtb-radius-md);
+    padding: 6px 10px;
+    font-size: var(--mtb-fs-xs);
+    backdrop-filter: blur(10px);
+    z-index: 80;
+  }
+  .mtb-map-status.error {
+    color: var(--mtb-accent-red);
+    border-color: var(--mtb-accent-red);
+  }
+
+  /* Search suggestions */
+  .mtb-search-suggest {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(5,8,15,0.95);
+    border: 1px solid #374151;
+    border-radius: var(--mtb-radius-md);
+    box-shadow: var(--mtb-shadow-glass);
+    padding: 4px;
+    z-index: 90;
+  }
+  .mtb-suggest-item {
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border: 0;
+    background: transparent;
+    color: var(--mtb-text-strong);
+    border-radius: var(--mtb-radius-sm);
+    cursor: pointer;
+  }
+  .mtb-suggest-item:hover {
+    background: rgba(0,229,255,0.08);
+  }
+
+  /* Sidebar / drawer */
+  .mtb-panel-map-sidebar {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+    width: 360px;
+    max-width: 420px;
+    display: grid;
+    grid-template-columns: 64px minmax(280px, 360px);
+    align-items: start;
+    gap: var(--mtb-space-2);
+    padding: var(--mtb-space-4);
+    background: var(--mtb-glass-dark);
+    border-radius: var(--mtb-radius-lg);
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)),
+      var(--mtb-grad-teal-yellow);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: var(--mtb-shadow-glass);
+    z-index: 70;
+    pointer-events: auto;
+  }
+  .mtb-panel-map-sidebar.has-detail {
+    width: min(960px, 92vw);
+    max-width: none;
+    grid-template-columns: 64px minmax(280px, 360px) minmax(280px, 1fr);
+  }
+  .mtb-top-band {
+    display: grid;
+    gap: var(--mtb-space-2);
+    max-height: 20vh;
+    overflow: auto;
+    padding-right: 6px;
+  }
+  .mtb-list-stack {
+    display: grid;
+    gap: var(--mtb-space-2);
+    max-height: 70vh;
+    min-height: 40vh;
+    overflow: auto;
+    padding-right: 6px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: var(--mtb-space-2);
+  }
+  .mtb-sidebar-rail { grid-column: 1; grid-row: 1 / span 2; }
+  .mtb-sidebar-scroll { grid-column: 2; min-height: 0; display:grid; grid-template-rows: auto 1fr; gap: var(--mtb-space-2); }
+  .mtb-sidebar-detail {
+    grid-column: 3;
+    display: none;
+    padding: var(--mtb-space-3);
+    gap: var(--mtb-space-3);
+    background: rgba(10,12,18,0.82);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--mtb-radius-md);
+    min-height: 0;
+  }
+  .mtb-panel-map-sidebar.has-detail .mtb-sidebar-detail:not(.is-empty):not(.is-closed) {
+    display: grid;
+  }
+  .mtb-sidebar-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: var(--mtb-space-2);
+  }
+  .mtb-sidebar-meta {
+    font-size: 12px;
+    color: var(--mtb-text-muted);
+    padding: 6px 10px;
+    border-radius: var(--mtb-radius-sm);
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    justify-self: end;
+  }
+  .mtb-sidebar-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--mtb-space-3);
+  }
+  .mtb-sidebar-meta {
+    font-size: 12px;
+    color: var(--mtb-text-muted);
+    padding: 6px 10px;
+    border-radius: var(--mtb-radius-sm);
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+  }
+
+  .mtb-map-tool-rail {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--mtb-space-2);
+    z-index: 75;
+  }
+
+  /* Popups */
+  .mtb-popup {
+    color: var(--mtb-text-strong);
+    font-size: var(--mtb-fs-sm);
+    min-width: 220px;
+    max-width: 320px;
+    display: grid;
+    gap: 6px;
+  }
+  .mtb-popup__title {
+    font-weight: 700;
+    font-size: var(--mtb-fs-md);
+    margin-bottom: 4px;
+  }
+  .mtb-popup__stats {
+    color: var(--mtb-text-strong);
+    margin-bottom: 6px;
+  }
+  .mtb-popup__excerpt {
+    color: var(--mtb-text-muted);
+    margin-bottom: 6px;
+  }
+  .mtb-btn-popup {
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 10px;
+    border-radius: var(--mtb-radius-md);
+    border: 1px solid var(--mtb-accent-teal-a);
+    background: rgba(0,229,255,0.12);
+    color: var(--mtb-text-strong);
+    cursor: pointer;
+  }
+  .mtb-popup-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  /* Marker icons */
+  .mtb-marker-poi, .mtb-marker-photo {
+    position: relative;
+    width: 30px;
+    height: 30px;
+  }
+  .mtb-marker-poi .glass,
+  .mtb-marker-photo .glass {
+    position: absolute;
+    inset: 0;
+    background: rgba(5, 8, 15, 0.75);
+    border-radius: var(--mtb-radius-pill);
+    border: 1px solid transparent;
+    background-image:
+      linear-gradient(rgba(5,8,15,0.85), rgba(5,8,15,0.85)),
+      var(--mtb-grad-teal-orange);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+  }
+  .mtb-marker-poi .glyph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .mtb-marker-photo .thumb {
+    position: absolute;
+    inset: 4px;
+    border-radius: 10px;
+    background-size: cover;
+    background-position: center;
+    background-color: #111827;
+  }
+
+  /* Marker popups */
+  .leaflet-popup.mtb-popup-glass { background: transparent !important; box-shadow: none !important; }
+  .leaflet-popup.mtb-popup-glass .leaflet-popup-content-wrapper {
+    background: rgba(10, 12, 18, 0.92) !important;
+    color: var(--mtb-text-strong);
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+    padding: 10px 12px !important;
+  }
+  .leaflet-popup.mtb-popup-glass .leaflet-popup-content { margin: 0 !important; }
+  .leaflet-popup.mtb-popup-glass .leaflet-popup-close-button {
+    color: #e5e7eb;
+    right: 10px;
+    top: 8px;
+  }
+  .leaflet-popup.mtb-popup-glass .leaflet-popup-tip {
+    background: rgba(10, 12, 18, 0.92) !important;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: none;
+  }
+  .leaflet-popup-content-wrapper {
+    background: rgba(5, 8, 15, 0.9);
+    color: var(--mtb-text-strong);
+    border-radius: var(--mtb-radius-md);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: var(--mtb-shadow-glass, 0 18px 40px rgba(0,0,0,0.5));
+    padding: 8px 10px;
+  }
+  .leaflet-popup-content { margin: 0 !important; }
+  .leaflet-popup-close-button {
+    color: #e5e7eb !important;
+    background: transparent !important;
+  }
+  .leaflet-popup-tip {
+    background: rgba(5, 8, 15, 0.9);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .mtb-popup-photo .mtb-popup-thumb {
+    width: 100%;
+    height: 140px;
+    border-radius: var(--mtb-radius-md);
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 8px;
+  }
+  .mtb-popup {
+    color: var(--mtb-text-strong);
+  }
+  .mtb-popup__title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mtb-popup-icon {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+    font-size: 12px;
+  }
+  .mtb-popup__excerpt {
+    color: var(--mtb-text-muted);
+    margin-bottom: 6px;
+    font-size: var(--mtb-fs-sm);
+  }
+  .mtb-popup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .mtb-btn-popup {
+    background: rgba(255,255,255,0.08);
+    color: var(--mtb-text-strong);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--mtb-radius-sm);
+    padding: 8px 12px;
+    font-size: var(--mtb-fs-sm);
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .mtb-btn-popup:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 18px rgba(0,0,0,0.3);
+  }
+
+  .mtb-route-tooltip-wrap {
+    background: rgba(5,8,15,0.9);
+    color: var(--mtb-text-strong);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--mtb-radius-sm);
+    box-shadow: var(--mtb-shadow-glass, 0 16px 30px rgba(0,0,0,0.45));
+    padding: 6px 8px;
+  }
+  .mtb-route-tooltip .ttl {
+    font-weight: 700;
+    font-size: var(--mtb-fs-sm);
+  }
+  .mtb-route-tooltip .meta {
+    font-size: 12px;
+    color: var(--mtb-text-muted);
+  }
+  .leaflet-tooltip {
+    background: rgba(10,12,18,0.9);
+    color: var(--mtb-text-strong);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--mtb-radius-sm);
+    box-shadow: 0 10px 18px rgba(0,0,0,0.35);
+    padding: 6px 10px;
+  }
+
+  /* Accordions (sidebar) */
+  .mtb-accordion {
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--mtb-radius-md);
+    background: rgba(10,12,18,0.8);
+    margin-bottom: var(--mtb-space-3);
+    overflow: hidden;
+  }
+  .mtb-accordion > summary {
+    cursor: pointer;
+    padding: 10px 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mtb-accordion[open] > summary {
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .mtb-accordion summary::-webkit-details-marker { display: none; }
+  .mtb-accordion-sub details {
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: var(--mtb-radius-sm);
+    padding: 6px;
+    background: rgba(255,255,255,0.02);
+  }
+  .mtb-select-chips {
+    width: 100%;
+    min-height: 100px;
+    background: rgba(8,10,16,0.8);
+    color: var(--mtb-text-strong);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: var(--mtb-radius-md);
+  }
+  .mtb-stack {
+    display: grid;
+    gap: var(--mtb-space-2);
+    max-height: 32vh;
+    overflow: auto;
+  }
+  .mtb-list-stack {
+    display: grid;
+    gap: var(--mtb-space-2);
+    max-height: 46vh;
+    overflow: auto;
+  }
+
+  /* Lightbox */
+  .mtb-lightbox {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  .mtb-lightbox.is-open { display: flex; }
+  .mtb-lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+  }
+  .mtb-lightbox__content {
+    position: relative;
+    z-index: 2;
+    padding: 8px;
+    background: rgba(5,8,15,0.85);
+    border-radius: var(--mtb-radius-lg);
+    border: 1px solid var(--mtb-accent-teal-a);
+    box-shadow: var(--mtb-shadow-glass);
+  }
+  .mtb-lightbox__content img {
+    max-width: 80vw;
+    max-height: 80vh;
+    border-radius: var(--mtb-radius-md);
+    display: block;
+  }
+
+  /* Cluster visuals */
+  .mtb-cluster {
+    background: rgba(5, 8, 15, 0.92);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mtb-text-white);
+    font-weight: 700;
+    border: 2px solid transparent;
+    background-image:
+      linear-gradient(rgba(5, 8, 15, 0.92), rgba(5, 8, 15, 0.92)) padding-box,
+      var(--mtb-grad-teal-orange) border-box;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    animation: mtb-cluster-ring 4s linear infinite;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+  .mtb-cluster--sm { width: 40px; height: 40px; }
+  .mtb-cluster--md { width: 50px; height: 50px; }
+  .mtb-cluster--lg { width: 62px; height: 62px; }
+  .mtb-cluster:hover { transform: scale(1.05); box-shadow: 0 16px 36px rgba(0,0,0,0.55); }
+  @keyframes mtb-cluster-ring {
+    0% { background-image:
+      linear-gradient(rgba(5, 8, 15, 0.92), rgba(5, 8, 15, 0.92)) padding-box,
+      linear-gradient(135deg, #00E5FF, #FACC15, #F97316) border-box; }
+    50% { background-image:
+      linear-gradient(rgba(5, 8, 15, 0.92), rgba(5, 8, 15, 0.92)) padding-box,
+      linear-gradient(135deg, #F97316, #00E5FF, #FACC15) border-box; }
+    100% { background-image:
+      linear-gradient(rgba(5, 8, 15, 0.92), rgba(5, 8, 15, 0.92)) padding-box,
+      linear-gradient(135deg, #00E5FF, #FACC15, #F97316) border-box; }
+  }
+
+  .mtb-marker-dot .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--mtb-accent-teal-a);
+    border: 2px solid #fff;
+    box-shadow: 0 0 0 4px rgba(0, 229, 255, 0.15);
+  }
+
+  /* Mobile drawer */
+  .mtb-panel-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--mtb-glass-dark);
+    border-radius: var(--mtb-radius-lg) var(--mtb-radius-lg) 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: var(--mtb-shadow-glass);
+    padding: var(--mtb-space-4);
+    transform: translateY(100%);
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 90;
+  }
+  .mtb-panel-drawer.is-open { transform: translateY(0); }
+
+  /* Elevation */
+  .mtb-elev {
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: var(--mtb-radius-md);
+    padding: var(--mtb-space-3);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .mtb-elev-panel {
+    background: rgba(5, 8, 15, 0.9);
+    border-radius: var(--mtb-radius-md);
+    border: 1px solid #374151;
+    padding: var(--mtb-space-3);
+    box-shadow: var(--mtb-shadow-card);
+  }
+  .mtb-elev-hero {
+    height: 120px;
+    border-radius: var(--mtb-radius-md);
+    background-size: cover;
+    background-position: center;
+    margin-bottom: var(--mtb-space-2);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .mtb-elev-panel.is-collapsed .mtb-elev-chart { display: none; }
+  .mtb-elev-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--mtb-space-2);
+    margin-bottom: var(--mtb-space-2);
+  }
+  .mtb-elev-title {
+    font-size: var(--mtb-fs-lg);
+    color: var(--mtb-text-strong);
+    line-height: 1.2;
+  }
+  .mtb-elev-meta {
+    font-size: var(--mtb-fs-sm);
+    color: var(--mtb-text-muted);
+  }
+  .mtb-elev-toggle {
+    border: 1px solid #374151;
+    background: #0B0F16;
+    color: var(--mtb-text-strong);
+    border-radius: var(--mtb-radius-sm);
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+  .mtb-elev-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: var(--mtb-space-2);
+  }
+  .mtb-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    background: #0B0F16;
+    border: 1px solid #374151;
+    border-radius: var(--mtb-radius-pill);
+    color: var(--mtb-text-strong);
+    font-size: var(--mtb-fs-sm);
+  }
+  .mtb-chip .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .mtb-elev-chart {
+    width: 100%;
+    min-height: 180px;
+  }
+  .mtb-elev-empty {
+    padding: var(--mtb-space-3);
+    color: var(--mtb-text-muted);
+  }
+
+  /* Route detail panel */
+  .mtb-route-detail {
+    margin-top: var(--mtb-space-3);
+  }
+  .mtb-card-detail {
+    background: rgba(5, 8, 15, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--mtb-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--mtb-shadow-glass);
+  }
+  .mtb-detail-hero {
+    height: 140px;
+    background-size: cover;
+    background-position: center;
+  }
+  .mtb-detail-hero.placeholder {
+    background: linear-gradient(135deg, rgba(0,229,255,0.25), rgba(250,204,21,0.15));
+  }
+  .mtb-detail-body {
+    padding: var(--mtb-space-3);
+    display: grid;
+    gap: var(--mtb-space-2);
+  }
+  .mtb-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--mtb-space-2);
+  }
+  .mtb-detail-title {
+    font-size: var(--mtb-fs-lg);
+    color: var(--mtb-text-strong);
+  }
+  .mtb-detail-meta {
+    color: var(--mtb-text-muted);
+    font-size: var(--mtb-fs-sm);
+  }
+  .mtb-detail-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mtb-detail-section .mtb-section-title {
+    margin-bottom: 6px;
+  }
+  .mtb-detail-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 4px;
+    color: var(--mtb-text-strong);
+  }
+  .mtb-detail-list .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    font-size: 11px;
+    margin-right: 6px;
+  }
+  .mtb-marker-thumb {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background-size: cover;
+    background-position: center;
+    margin-right: 6px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .mtb-detail-list .muted {
+    color: var(--mtb-text-muted);
+  }
+  .mtb-detail-section .mtb-pill.metric input[type="checkbox"] {
+    margin-right: 6px;
+  }
+
+  @media (max-width: 960px) {
+    .mtb-map-shell { padding-bottom: 70px; }
+    .mtb-panel-map-sidebar {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      top: auto;
+      height: auto;
+      max-height: 70vh;
+      width: auto;
+      display: grid;
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .mtb-panel-map-sidebar.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mtb-map-tool-rail { display: none; }
+    .mtb-mobile-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 12px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(10,12,18,0.9);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.35);
+      z-index: 200;
+    }
+    .mtb-mobile-bar button {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #e5e7eb;
+      font-weight: 700;
+    }
+  }
+}

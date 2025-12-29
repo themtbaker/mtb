@@ -1,0 +1,25 @@
+return {
+    LrSdkVersion = 12.0,
+    LrSdkMinimumVersion = 10.0,
+    LrToolkitIdentifier = 'com.openmtb.mtbphoto',
+    LrPluginName = 'MTBPhoto Publisher',
+    LrPluginInfoUrl = 'https://mountainbaker.com',
+    LrInitPlugin = 'PluginInit.lua',
+    LrPluginInfoProvider = 'PluginInfoProvider.lua',
+    -- Register as both export and publish provider (single implementation).
+    LrExportServiceProvider = { title = 'MTBPhoto Publish', file = 'PublishServiceProvider.lua' },
+    LrPublishServiceProvider = { title = 'MTBPhoto Publish', file = 'PublishServiceProvider.lua' },
+    LrLibraryMenuItems = {
+        { title = 'MTBPhoto Dashboard', file = 'MirrorDashboard.lua' },
+        { title = 'Sync Standard', file = 'MenuSyncStandard.lua' },
+        { title = 'Sync Ecommerce', file = 'MenuSyncEcommerce.lua' },
+        { title = 'Remove Sync', file = 'MenuRemoveSync.lua' },
+        { title = 'Quick Sync Selected', file = 'MenuQuickSync.lua' },
+        { title = 'Setup/Check Publish Service', file = 'MenuSetupCheckService.lua' },
+        { title = 'Check Local Mirror', file = 'MenuCheckMirror.lua' },
+        { title = 'Resync Local Mirror', file = 'MenuResyncMirror.lua' },
+        { title = 'Pull metadata from WordPress', file = 'PullMetadata.lua' },
+        { title = 'Status Report (WP check)', file = 'MenuStatusReport.lua' },
+    },
+    VERSION = { major = 0, minor = 1, revision = 0, build = 2 },
+}

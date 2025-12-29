@@ -1,0 +1,52 @@
+Plug-in error log for plug-in at: /Users/carterbaker/openmtb-assistant/lightroom-plugin/MTBPhoto.lrplugin
+
+**** Error 1
+
+An error occurred while attempting to run one of the plug-in’s scripts.
+Could not find namespace: LrExportServiceProvider
+
+**** Error 2
+
+Could not load the post-processing filter from this plug-in.
+Could not find namespace: LrExportServiceProvider
+
+**** Error 3
+
+An error occurred while attempting to run one of the plug-in’s scripts.
+Could not find namespace: LrExportServiceProvider
+
+**** Error 4
+
+Could not load the post-processing filter from this plug-in.
+Could not find namespace: LrExportServiceProvider
+
+**** Error 5
+
+Could not create info sections for plug-in.
+PluginInfoProvider.lua:52: attempt to call method 'getPublishServicesForPlugin' (a nil value)
+
+**** Error 6
+
+Could not create info sections for plug-in.
+PluginInfoProvider.lua:52: attempt to call method 'getPublishServicesForPlugin' (a nil value)
+
+**** Error 7
+
+Could not create info sections for plug-in.
+PluginInfoProvider.lua:52: attempt to call method 'getPublishServicesForPlugin' (a nil value)
+
+**** Error 8
+
+Could not create info sections for plug-in.
+PluginInfoProvider.lua:52: attempt to call method 'getPublishServicesForPlugin' (a nil value)
+
+**** Error 9
+
+An error occurred while attempting to run one of the plug-in’s scripts.
+Could not find namespace: LrExportServiceProvider
+
+**** Error 10
+
+Could not load the post-processing filter from this plug-in.
+Could not find namespace: LrExportServiceProvider
+
